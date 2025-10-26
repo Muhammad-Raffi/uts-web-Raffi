@@ -11,115 +11,108 @@
     <link rel="shortcut icon" href="images/icon_ti.png" type="icon.ico">
 
     <style>
-        /* ==== NAVBAR UTAMA ==== */
-        
-        .navbar {
-            position: relative;
-            z-index: 2000;
-        }
-        /* Navbar hitam di tengah */
-        
-        .navbar.bg-black .navbar-collapse {
-            justify-content: center !important;
-        }
-        
-        .navbar.bg-black .navbar-nav {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-        }
-        
-        .navbar.bg-black .nav-item {
-            margin: 0 5px;
-        }
-        /* ==== DROPDOWN MENU DASAR ==== */
-        
-        .dropdown-menu {
-            position: absolute !important;
-            z-index: 3000 !important;
-            background-color: #0a0a0a !important;
-            /* lebih gelap */
-            border: none;
-            min-width: 230px;
-            border-radius: 8px;
-            overflow: visible;
-        }
-        /* ==== TAMPILKAN DROPDOWN SAAT HOVER ==== */
-        
-        .nav-item.dropdown:hover>.dropdown-menu {
-            display: block;
-        }
-        /* ==== SUBMENU (DROPEND) ==== */
-        
-        .dropdown.dropend {
-            position: relative;
-        }
-        /* Sembunyikan submenu dulu */
-        
-        .dropdown.dropend .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 0;
-            left: 100%;
-            margin-top: 0;
-            border-radius: 8px;
-            z-index: 3100;
-        }
-        /* Tampilkan submenu saat hover induk */
-        
-        .dropdown.dropend:hover>.dropdown-menu {
-            display: block;
-        }
-        /* ==== ITEM SUBMENU ==== */
-        
-        .dropdown-menu>li>a {
-            color: #fff !important;
-            background-color: #0a0a0a !important;
-            white-space: nowrap;
-            transition: background 0.2s ease;
-            position: relative;
-            font-weight: 500;
-            padding: 8px 16px;
-        }
-        /* Hover efek */
-        
-        .dropdown-menu>li>a:hover {
-            background-color: #333 !important;
-            color: #fff !important;
-        }
-        /* ==== HILANGKAN SEMUA PANAH ==== */
-        
-        .dropdown-toggle::after {
-            content: none !important;
-        }
-        /* ==== SUBMENU BISA DIARAHKAN TANPA TERTUTUP ==== */
-        
-        .dropdown-menu li:hover>.dropdown-menu {
-            display: block;
-        }
-        /* Tambahan agar posisi <a> stabil */
-        
-        .dropdown-menu a.dropdown-item {
-            position: relative;
-        }
-        /* ==== CEGAH HALAMAN BERGESER ==== */
-        
-        body {
-            overflow-x: hidden;
-        }
-        /* ==== RESPONSIF ==== */
-        
-        @media (max-width: 991px) {
-            .navbar.bg-black .navbar-collapse {
-                justify-content: start !important;
-            }
-            .navbar.bg-black .navbar-nav {
-                align-items: flex-start;
-            }
-        }
-    </style>
+/* ==== Navbar Utama ==== */
+.navbar {
+  position: relative;
+  z-index: 2000;
+}
 
+/* Navbar hitam di tengah (desktop) */
+.navbar.bg-black .navbar-collapse {
+  justify-content: center !important;
+}
+.navbar.bg-black .navbar-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.navbar.bg-black .nav-item {
+  margin: 0 5px;
+}
+
+/* ==== Dropdown Menu Dasar ==== */
+.dropdown-menu {
+  position: absolute !important;
+  z-index: 3000 !important;
+  background-color: #0a0a0a !important;
+  border: none;
+  min-width: 230px;
+  border-radius: 8px;
+  overflow: visible;
+}
+
+/* ==== Dropdown saat hover (desktop) ==== */
+@media (min-width: 992px) {
+  .nav-item.dropdown:hover > .dropdown-menu {
+    display: block;
+  }
+  .dropdown.dropend:hover > .dropdown-menu {
+    display: block;
+  }
+}
+
+/* ==== Submenu (dropend) ==== */
+.dropdown.dropend {
+  position: relative;
+}
+.dropdown.dropend .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-top: 0;
+  border-radius: 8px;
+  z-index: 3100;
+}
+
+/* ==== Item submenu ==== */
+.dropdown-menu > li > a {
+  color: #fff !important;
+  background-color: #0a0a0a !important;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+  position: relative;
+  font-weight: 500;
+  padding: 8px 16px;
+}
+.dropdown-menu > li > a:hover {
+  background-color: #333 !important;
+  color: #fff !important;
+}
+
+/* ==== Hilangkan panah Bootstrap ==== */
+.dropdown-toggle::after {
+  content: none !important;
+}
+
+/* ==== Submenu tetap terbuka saat diarahkan ==== */
+.dropdown-menu li:hover > .dropdown-menu {
+  display: block;
+}
+
+/* ==== Responsif ==== */
+@media (max-width: 991px) {
+  .navbar.bg-black .navbar-collapse {
+    justify-content: start !important;
+  }
+  .navbar.bg-black .navbar-nav {
+    align-items: flex-start;
+  }
+
+  /* Dropdown jadi klik (bukan hover) di HP */
+  .nav-item.dropdown:hover > .dropdown-menu,
+  .dropdown.dropend:hover > .dropdown-menu {
+    display: none;
+  }
+  .nav-item.dropdown.show > .dropdown-menu,
+  .dropdown.dropend.show > .dropdown-menu {
+    display: block;
+    position: static;
+    margin-left: 15px;
+  }
+}
+</style>
 </head>
 
 
@@ -861,5 +854,6 @@
 </body>
 
 </html>
+
 
 </html>
